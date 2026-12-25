@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102b25" />
+  <title>Lời mời Giáng sinh</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      display: grid; place-items: center; padding: 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff8e8;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(35,111,77,.55), transparent 55%),
+        linear-gradient(145deg, #081d1a, #12382e 55%, #09231f);
+    }
+    body::before, body::after {
+      content: ""; position: fixed; inset: -20%; pointer-events: none;
+      background-image: radial-gradient(#fff 1px, transparent 1.8px), radial-gradient(#d8eee5 1px, transparent 1.8px);
+      background-size: 75px 75px, 113px 113px;
+      background-position: 0 0, 35px 50px; opacity: .32;
+      animation: snow 18s linear infinite;
+    }
+    body::after { opacity: .18; background-size: 47px 47px; animation-duration: 27s; }
+    @keyframes snow { to { transform: translate3d(35px, 100px, 0); } }
+    .card {
+      position: relative; width: min(100%, 560px); text-align: center;
+      padding: clamp(30px, 7vw, 58px) clamp(22px, 6vw, 48px);
+      border: 1px solid rgba(244,220,166,.65); border-radius: 24px;
+      background: rgba(7, 30, 25, .84);
+      box-shadow: 0 24px 80px rgba(0,0,0,.38), inset 0 0 35px rgba(255,255,255,.035);
+      backdrop-filter: blur(8px);
+    }
+    .holly { font-size: 38px; margin-bottom: 12px; }
+    .eyebrow { color: #e9c77d; letter-spacing: .22em; text-transform: uppercase; font: 12px Arial, sans-serif; }
+    h1 { margin: 18px 0 12px; font-size: clamp(30px, 7vw, 43px); line-height: 1.2; font-weight: 600; }
+    .sub { color: #d9e5d9; font: 15px/1.6 Arial, sans-serif; margin: 0 auto 28px; max-width: 360px; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    button {
+      min-width: 142px; border: 0; border-radius: 999px; padding: 14px 24px;
+      font: 700 15px Arial, sans-serif; cursor: pointer; transition: transform .18s, filter .18s;
+    }
+    button:hover { transform: translateY(-3px); filter: brightness(1.08); }
+    button:focus-visible { outline: 3px solid #f5d88f; outline-offset: 4px; }
+    .yes { color: #fff; background: linear-gradient(135deg, #b72e3a, #8f1728); box-shadow: 0 8px 22px #8f172855; }
+    .no { color: #17372c; background: linear-gradient(135deg, #f4e8c9, #d8c18d); }
+    .tiny { margin-top: 28px; color: #b6c9bc; font: 12px Arial, sans-serif; }
+    #videoScreen { display: none; }
+    #videoScreen h2 { margin: 0 0 18px; color: #f2d797; font-size: 28px; }
+    video { display: block; width: 100%; max-height: 65vh; border-radius: 14px; background: #000; }
+    .back { margin-top: 18px; min-width: auto; color: #17372c; background: #ead9b3; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="questionScreen">
+      <div class="holly" aria-hidden="true">🎄 ✨ 🎁</div>
+      <div class="eyebrow">Merry Christmas</div>
+      <h1>Bạn có muốn đi chơi giáng sinh với mình không ?</h1>
+      <p class="sub">Mình có một điều nhỏ muốn gửi đến bạn...</p>
+      <div class="buttons">
+        <button class="yes" type="button" onclick="showVideo()">Có chứ! ❤️</button>
+        <button class="no" type="button" onclick="showVideo()">Để xem nào ☃️</button>
+      </div>
+      <p class="tiny">❄️ Chúc bạn một mùa Giáng sinh an lành ❄️</p>
+    </section>
+    <section id="videoScreen" aria-live="polite">
+      <div class="holly" aria-hidden="true">🎅🏻 🎄</div>
+      <h2>Merry Christmas! ❤️</h2>
+      <video id="myVideo" controls playsinline preload="metadata">
+        <source src="download.mp4" type="video/mp4" />
+        Trình duyệt của bạn không hỗ trợ phát video.
+      </video>
+      <button class="back" type="button" onclick="backToQuestion()">Quay lại</button>
+    </section>
+  </main>
+  <script>
+    function showVideo() {
+      document.getElementById('questionScreen').style.display = 'none';
+      document.getElementById('videoScreen').style.display = 'block';
+      const video = document.getElementById('myVideo');
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+    function backToQuestion() {
+      const video = document.getElementById('myVideo');
+      video.pause();
+      video.currentTime = 0;
+      document.getElementById('videoScreen').style.display = 'none';
+      document.getElementById('questionScreen').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
